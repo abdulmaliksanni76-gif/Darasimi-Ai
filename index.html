@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DARASIMI Pro - Abdulmalik Sanni</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="h-screen overflow-hidden flex flex-col bg-[#0d1117]">
+
+    <!-- Auth Layer -->
+    <div id="auth-overlay" class="fixed inset-0 z-50 flex items-center justify-center bg-[#0d1117]">
+        <div id="login-card" class="glass p-8 rounded-2xl w-full max-w-md">
+            <h2 class="text-3xl font-bold text-white mb-2">Darasimi AI</h2>
+            <p class="text-gray-400 mb-6 text-sm">Programmed by Abdulmalik Sanni</p>
+            <div class="space-y-4">
+                <input type="email" id="login-email" class="auth-input" placeholder="Email Address">
+                <input type="password" id="login-password" class="auth-input" placeholder="Password">
+                <button id="do-login" class="auth-btn">Sign In</button>
+                <div class="flex justify-between text-xs text-blue-400 mt-4">
+                    <button onclick="switchAuth('signup')">Create account</button>
+                    <button onclick="switchAuth('forgot')">Forgot password?</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="signup-card" class="glass p-8 rounded-2xl w-full max-w-md hidden">
+            <h2 class="text-3xl font-bold text-white mb-2">Create Account</h2>
+            <div class="space-y-4">
+                <input type="text" id="signup-name" class="auth-input" placeholder="Your Name">
+                <input type="email" id="signup-email" class="auth-input" placeholder="Email">
+                <input type="password" id="signup-password" class="auth-input" placeholder="Password">
+                <button id="do-signup" class="auth-btn">Sign Up</button>
+                <button onclick="switchAuth('login')" class="w-full text-xs text-gray-400 mt-2">Back to Login</button>
+            </div>
+        </div>
+
+        <div id="forgot-card" class="glass p-8 rounded-2xl w-full max-w-md hidden">
+            <h2 class="text-2xl font-bold text-white mb-2">Reset Password</h2>
+            <div class="space-y-4">
+                <input type="email" id="forgot-email" class="auth-input" placeholder="Your Email">
+                <button id="do-forgot" class="auth-btn">Send Instructions</button>
+                <button onclick="switchAuth('login')" class="w-full text-xs text-gray-400 mt-2">Back to Login</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- App Layer -->
+    <div id="app-container" class="flex flex-1 h-screen hidden">
+        <aside id="sidebar" class="w-72 bg-[#010409] border-r border-gray-800 flex flex-col transition-all duration-300">
+            <div class="p-4">
+                <button id="new-chat-btn" class="w-full py-3 px-4 border border-gray-700 rounded-xl hover:bg-[#21262d] text-white text-sm font-medium flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-plus"></i> New Chat
+                </button>
+            </div>
+            <div id="chats-list" class="flex-1 overflow-y-auto custom-scrollbar px-3 space-y-1"></div>
+            <div class="p-4 border-t border-gray-800 flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center text-white font-bold text-xs" id="user-avatar">U</div>
+                <div class="flex-1 truncate text-sm text-gray-300" id="user-display-name">User</div>
+                <button id="logout-btn" class="text-gray-500 hover:text-red-400"><i class="fa-solid fa-right-from-bracket"></i></button>
+            </div>
+        </aside>
+
+        <main class="flex-1 flex flex-col relative">
+            <header class="h-16 border-b border-gray-800 flex items-center justify-between px-6 bg-[#0d1117]/50 backdrop-blur-xl">
+                <div class="flex items-center gap-4">
+                    <button id="toggle-sidebar" class="text-gray-400"><i class="fa-solid fa-bars"></i></button>
+                    <h1 class="text-sm font-bold text-white uppercase tracking-widest" id="active-chat-title">New Chat</h1>
+                </div>
+                <div class="text-[10px] font-bold text-green-500 bg-green-500/10 px-2 py-1 rounded">DARASIMI ENGINE ACTIVE</div>
+            </header>
+
+            <div id="chat-messages" class="flex-1 overflow-y-auto custom-scrollbar p-6 space-y-8 pb-40">
+                <div id="welcome-ui" class="flex flex-col items-center justify-center h-full text-center space-y-4">
+                    <div class="w-16 h-16 bg-blue-500/10 rounded-3xl flex items-center justify-center text-blue-500 text-3xl shadow-2xl">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold text-white">Darasimi AI</h2>
+                        <p class="text-gray-400 text-sm">Created by Abdulmalik Sanni</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="absolute bottom-0 left-0 right-0 p-4">
+                <div class="max-w-4xl mx-auto">
+                    <div id="image-preview-container" class="hidden flex items-center gap-2 mb-3 bg-[#161b22] p-2 rounded-xl border border-gray-800 w-fit">
+                        <div class="relative">
+                            <img id="preview-img" src="" class="h-20 rounded-lg">
+                            <button onclick="clearImage()" class="absolute -top-2 -right-2 bg-red-500 text-white w-5 h-5 rounded-full text-[10px] flex items-center justify-center"><i class="fa-solid fa-times"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="glass rounded-2xl p-2 shadow-2xl">
+                        <textarea id="chat-input" rows="1" class="bg-transparent border-none focus:ring-0 text-white p-3 resize-none w-full max-h-48" placeholder="Message Darasimi..."></textarea>
+                        <div class="flex items-center justify-between px-2 pb-1">
+                            <button id="image-upload-btn" class="p-2 text-gray-400 hover:text-white"><i class="fa-solid fa-camera"></i></button>
+                            <input type="file" id="file-input" class="hidden" accept="image/*">
+                            <button id="send-btn" class="bg-blue-600 disabled:opacity-20 text-white w-10 h-10 rounded-xl flex items-center justify-center hover:bg-blue-500" disabled>
+                                <i class="fa-solid fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

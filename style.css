@@ -1,0 +1,59 @@
+.glass { 
+    background: rgba(22, 27, 34, 0.85); 
+    backdrop-filter: blur(20px); 
+    border: 1px solid rgba(48, 54, 61, 1); 
+}
+
+.auth-input {
+    width: 100%;
+    background: #0d1117;
+    border: 1px solid #30363d;
+    border-radius: 12px;
+    padding: 14px;
+    color: white;
+    outline: none;
+    font-size: 0.9rem;
+}
+
+.auth-input:focus { border-color: #1f6feb; }
+
+.auth-btn {
+    width: 100%;
+    background: #1f6feb;
+    color: white;
+    font-weight: 700;
+    padding: 14px;
+    border-radius: 12px;
+    transition: 0.2s;
+}
+
+.auth-btn:hover { background: #388bfd; }
+
+.custom-scrollbar::-webkit-scrollbar { width: 4px; }
+.custom-scrollbar::-webkit-scrollbar-thumb { background: #30363d; border-radius: 10px; }
+
+.sidebar-item:hover { background: #161b22; }
+.sidebar-item.active { background: #1f6feb; color: white; }
+
+.chat-bubble-user { 
+    background: #1f6feb; 
+    color: white;
+    border-radius: 20px 20px 4px 20px;
+}
+
+.chat-bubble-ai { 
+    background: #161b22; 
+    border: 1px solid #30363d;
+    color: #e6edf3;
+    border-radius: 20px 20px 20px 4px;
+}
+
+.markdown-body pre {
+    background: #010409 !important;
+    padding: 1rem;
+    border-radius: 12px;
+    border: 1px solid #30363d;
+    margin: 1rem 0;
+}
+
+#sidebar.collapsed { margin-left: -18rem; }
